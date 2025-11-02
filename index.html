@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>2026 명문교회 청년부 정기총회</title>
+    <link
+      rel="stylesheet"
+      as="style"
+      crossorigin
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css"
+    />
+    <style>
+      :root {
+        --bg: #f7f7f9;
+        --card: #fff;
+        --txt: #222;
+        --muted: #666;
+        --accent: #2a7;
+        --danger: #c33;
+      }
+      body {
+        font-family: "Pretendard Variable", Pretendard, -apple-system,
+          BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI",
+          "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic",
+          "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+        background: var(--bg);
+        color: var(--txt);
+        margin: 0;
+      }
+      .wrap {
+        max-width: 1400px;
+        margin: 28px auto;
+        padding: 0 16px;
+        text-align: center;
+      }
+      @media (min-width: 1920px) {
+        .wrap {
+          max-width: 80%;
+          padding: 0 60px;
+          margin: 60px auto;
+        }
+      }
+      .bar {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+        justify-content: space-between;
+      }
+      @media (min-width: 1920px) {
+        .bar {
+          gap: 28px;
+          margin-bottom: 40px;
+        }
+      }
+      @media (max-width: 768px) {
+        .bar {
+          gap: 12px;
+          justify-content: flex-start;
+        }
+        .bar .flex {
+          flex: 1 1 100%;
+        }
+        .bar .stat {
+          flex: 1 1 100%;
+          justify-content: center;
+        }
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid #e5e7eb;
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.05);
+        text-align: left;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr auto auto auto;
+        gap: 8px;
+        align-items: center;
+        text-align: center;
+      }
+      .grid > div:first-child {
+        text-align: left;
+      }
+      @media (min-width: 1920px) {
+        .grid {
+          gap: 28px;
+        }
+        .row {
+          padding: 20px 0 !important;
+        }
+      }
+      @media (max-width: 768px) {
+        .grid {
+          gap: 6px;
+        }
+      }
+      @media (max-width: 480px) {
+        .grid {
+          gap: 4px;
+          font-size: 0.9em;
+        }
+      }
+      .head {
+        font-weight: 700;
+        color: #111;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      input[type="text"],
+      input[type="number"],
+      select {
+        padding: 10px 12px;
+        border: 1px solid #d1d5db;
+        border-radius: 10px;
+        width: 100%;
+        font-size: 1em;
+      }
+      button {
+        padding: 8px 12px;
+        border: 1px solid #d1d5db;
+        background: #fff;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 1em;
+      }
+      button:hover {
+        background: #f3f4f6;
+      }
+      @media (min-width: 1920px) {
+        input[type="text"],
+        input[type="number"],
+        select {
+          padding: 24px 28px;
+          font-size: 2.4em;
+          border-radius: 20px;
+          border-width: 3px;
+        }
+        button {
+          padding: 24px 32px;
+          font-size: 2.4em;
+          border-radius: 20px;
+          border-width: 3px;
+        }
+        .pill {
+          font-size: 2.4em;
+          padding: 16px 28px;
+        }
+        label {
+          font-size: 2.4em;
+        }
+        small {
+          font-size: 1.8em;
+        }
+      }
+      @media (max-width: 480px) {
+        input[type="text"],
+        input[type="number"],
+        select {
+          padding: 8px 10px;
+          font-size: 0.9em;
+        }
+        button {
+          padding: 6px 8px;
+          font-size: 0.85em;
+          min-width: 36px;
+        }
+        .pill {
+          font-size: 0.85em;
+          padding: 4px 8px;
+        }
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .btn-accent {
+        border-color: #b7ebd0;
+        background: #e9fff3;
+      }
+      .btn-danger {
+        border-color: #f2c2c2;
+        background: #fff3f3;
+        color: #9b1c1c;
+      }
+      .stat {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .pill {
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: #f7f7f7;
+        border: 1px solid #c7d2fe;
+        font-weight: 600;
+      }
+      .ok {
+        background: #ecfdf5;
+        border-color: #a7f3d0;
+        color: #065f46;
+      }
+      .warn {
+        background: #fff7ed;
+        border-color: #fed7aa;
+        color: #9a3412;
+      }
+      .err {
+        background: #fef2f2;
+        border-color: #fecaca;
+        color: #7f1d1d;
+      }
+      .row {
+        padding: 6px 0;
+        border-top: 1px dashed #eee;
+      }
+      .row:first-child {
+        border-top: 0;
+      }
+      .name {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      .name input {
+        min-width: 120px;
+      }
+      .vote-count {
+        font-size: 1.4em;
+        font-weight: 800;
+        color: #333;
+        min-width: 40px;
+      }
+      @media (min-width: 1920px) {
+        .vote-count {
+          font-size: 3em;
+          min-width: 80px;
+        }
+      }
+      @media (max-width: 768px) {
+        .name input {
+          min-width: 100px;
+          max-width: 120px;
+        }
+        .vote-count {
+          font-size: 1.2em;
+        }
+      }
+      @media (max-width: 480px) {
+        .name input {
+          min-width: 80px;
+          max-width: 80px;
+          font-size: 0.85em;
+          padding: 6px 8px;
+        }
+        .vote-count {
+          font-size: 1.1em;
+          min-width: 30px;
+        }
+      }
+      .flex {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .grow {
+        flex: 1;
+      }
+      .foot {
+        display: flex;
+        gap: 8px;
+        justify-content: flex-end;
+        margin-top: 10px;
+        flex-wrap: wrap;
+      }
+      @media (min-width: 1920px) {
+        .foot {
+          gap: 24px;
+          margin-top: 32px;
+        }
+      }
+      @media (max-width: 480px) {
+        .foot {
+          justify-content: center;
+          gap: 6px;
+        }
+      }
+      small a {
+        color: inherit;
+      }
+      .title-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        margin-bottom: 32px;
+        padding: 24px 0;
+      }
+      .main-title {
+        font-size: 2.5em;
+        font-weight: 700;
+        margin: 0;
+        color: #333;
+        letter-spacing: -0.5px;
+      }
+      .vote-badge {
+        display: inline-block;
+        padding: 12px 32px;
+        border-radius: 999px;
+        background: transparent;
+        color: #d94925;
+        font-weight: 800;
+        font-size: 3em;
+        letter-spacing: 1px;
+      }
+      @media (min-width: 1920px) {
+        .main-title {
+          font-size: 6em;
+        }
+        .vote-badge {
+          font-size: 6em;
+          padding: 24px 60px;
+        }
+        .card {
+          padding: 60px !important;
+        }
+      }
+      @media (max-width: 768px) {
+        .main-title {
+          font-size: 1.8em;
+        }
+        .vote-badge {
+          font-size: 2em;
+          padding: 8px 24px;
+        }
+        .title-container {
+          padding: 16px 0 !important;
+          margin-bottom: 20px !important;
+        }
+      }
+      @media (max-width: 480px) {
+        .main-title {
+          font-size: 1.5em;
+        }
+        .vote-badge {
+          font-size: 1.5em;
+          padding: 6px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="title-container">
+        <h1 class="main-title">2026 명문교회 청년부 정기총회</h1>
+        <span id="voteBadge" class="vote-badge">회장</span>
+      </div>
+      <div class="card">
+        <div class="bar">
+          <div class="flex">
+            <label class="muted">투표 구분</label>
+            <select
+              id="voteType"
+              style="
+                width: 120px;
+                padding: 10px 12px;
+                border: 1px solid #d1d5db;
+                border-radius: 10px;
+              "
+            >
+              <option value="회장">회장</option>
+              <option value="총무">총무</option>
+              <option value="회계">회계</option>
+            </select>
+          </div>
+          <div class="flex">
+            <label class="muted">총 표 수</label>
+            <input
+              id="maxVotes"
+              type="number"
+              min="1"
+              value="55"
+              style="width: 90px"
+            />
+          </div>
+          <div class="flex">
+            <input
+              id="newName"
+              type="text"
+              placeholder="이름 입력"
+              style="width: 120px"
+            />
+            <button
+              id="addBtn"
+              class="btn btn-accent"
+              style="white-space: nowrap"
+            >
+              + 후보 추가
+            </button>
+          </div>
+          <div class="stat">
+            <span id="usedPill" class="pill">사용: 0</span>
+            <span id="leftPill" class="pill ok">남음: 55</span>
+          </div>
+        </div>
+
+        <div id="list"></div>
+
+        <div class="foot">
+          <button id="undoBtn" class="btn">↶ 되돌리기</button>
+          <button id="resetBtn" class="btn btn-danger">초기화</button>
+          <button id="exportBtn" class="btn">CSV 내보내기</button>
+        </div>
+        <small class="muted"
+          >자동저장: 이 브라우저(LocalStorage)에 임시 보관됩니다.</small
+        >
+      </div>
+    </div>
+
+    <script>
+      (() => {
+        const els = {
+          list: document.getElementById("list"),
+          voteBadge: document.getElementById("voteBadge"),
+          voteType: document.getElementById("voteType"),
+          maxVotes: document.getElementById("maxVotes"),
+          newName: document.getElementById("newName"),
+          addBtn: document.getElementById("addBtn"),
+          usedPill: document.getElementById("usedPill"),
+          leftPill: document.getElementById("leftPill"),
+          undoBtn: document.getElementById("undoBtn"),
+          resetBtn: document.getElementById("resetBtn"),
+          exportBtn: document.getElementById("exportBtn"),
+        };
+
+        const storeKey = "simple-vote-v1";
+        let state = load() || {
+          voteType: "회장",
+          max: 55,
+          items: [
+            { id: uid(), name: "후보 A", votes: 0 },
+            { id: uid(), name: "후보 B", votes: 0 },
+            { id: uid(), name: "후보 C", votes: 0 },
+          ],
+          history: [],
+        };
+
+        function uid() {
+          return Math.random().toString(36).slice(2, 9);
+        }
+        function save() {
+          localStorage.setItem(storeKey, JSON.stringify(state));
+        }
+        function load() {
+          try {
+            return JSON.parse(localStorage.getItem(storeKey));
+          } catch (e) {
+            return null;
+          }
+        }
+
+        function used() {
+          return state.items.reduce((a, b) => a + b.votes, 0);
+        }
+        function left() {
+          return Math.max(0, state.max - used());
+        }
+
+        function pushHistory() {
+          state.history.push(
+            JSON.stringify({
+              voteType: state.voteType,
+              max: state.max,
+              items: state.items,
+            })
+          );
+          if (state.history.length > 50) state.history.shift();
+        }
+
+        function render() {
+          els.voteBadge.textContent = state.voteType;
+          els.voteType.value = state.voteType;
+          els.maxVotes.value = state.max;
+          const u = used(),
+            l = left();
+          els.usedPill.textContent = `사용: ${u}`;
+          els.leftPill.textContent = `남음: ${l}`;
+          els.leftPill.className =
+            "pill " + (l === 0 ? "warn" : l < 0 ? "err" : "ok");
+          els.list.innerHTML = "";
+          state.items.forEach((item) => {
+            const row = document.createElement("div");
+            row.className = "grid row";
+
+            // 이름 편집
+            const nameBox = document.createElement("div");
+            nameBox.className = "name";
+            const nameInp = document.createElement("input");
+            nameInp.type = "text";
+            nameInp.value = item.name;
+            nameInp.onchange = () => {
+              item.name = nameInp.value.trim() || item.name;
+              save();
+            };
+            nameBox.appendChild(nameInp);
+
+            // 표 수
+            const cnt = document.createElement("div");
+            cnt.className = "vote-count";
+            cnt.textContent = item.votes;
+
+            // 증감
+            const incDec = document.createElement("div");
+            const minus = document.createElement("button");
+            minus.textContent = "−";
+            const plus = document.createElement("button");
+            plus.textContent = "+";
+            minus.onclick = () => {
+              if (item.votes > 0) {
+                pushHistory();
+                item.votes--;
+                update();
+              }
+            };
+            plus.onclick = () => {
+              if (left() <= 0) {
+                alert("남은 표가 없습니다.");
+                return;
+              }
+              pushHistory();
+              item.votes++;
+              update();
+            };
+            incDec.append(minus, plus);
+
+            // 삭제
+            const delBox = document.createElement("div");
+            const del = document.createElement("button");
+            del.textContent = "삭제";
+            del.onclick = () => {
+              if (!confirm(`"${item.name}" 후보를 삭제할까요?`)) return;
+              pushHistory();
+              state.items = state.items.filter((x) => x.id !== item.id);
+              update();
+            };
+            delBox.appendChild(del);
+
+            row.append(nameBox, cnt, incDec, delBox);
+            els.list.appendChild(row);
+          });
+        }
+
+        function update() {
+          save();
+          render();
+        }
+
+        // 초기 렌더
+        render();
+
+        // 이벤트
+        els.voteType.onchange = () => {
+          pushHistory();
+          state.voteType = els.voteType.value;
+          update();
+        };
+        els.maxVotes.onchange = () => {
+          const v = Math.max(1, Number(els.maxVotes.value || 0));
+          pushHistory();
+          state.max = v;
+          update();
+        };
+        els.addBtn.onclick = () => {
+          const name = (els.newName.value || "").trim();
+          if (!name) return;
+          pushHistory();
+          state.items.push({ id: uid(), name, votes: 0 });
+          els.newName.value = "";
+          update();
+        };
+        els.undoBtn.onclick = () => {
+          const prev = state.history.pop();
+          if (!prev) return;
+          const snap = JSON.parse(prev);
+          state.voteType = snap.voteType;
+          state.max = snap.max;
+          state.items = snap.items;
+          update();
+        };
+        els.resetBtn.onclick = () => {
+          if (!confirm("모든 표를 0으로 초기화할까요?")) return;
+          pushHistory();
+          state.items.forEach((i) => (i.votes = 0));
+          update();
+        };
+        els.exportBtn.onclick = () => {
+          const rows = [
+            ["이름", "표"],
+            ...state.items.map((i) => [i.name, i.votes]),
+          ];
+          const csv = rows
+            .map((r) =>
+              r.map((x) => `"${String(x).replace(/"/g, '""')}"`).join(",")
+            )
+            .join("\n");
+          const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "votes.csv";
+          a.click();
+          URL.revokeObjectURL(a.href);
+        };
+      })();
+    </script>
+  </body>
+</html>
